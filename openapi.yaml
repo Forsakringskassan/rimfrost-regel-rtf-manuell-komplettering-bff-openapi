@@ -12,7 +12,7 @@ paths:
     get:
       tags: [RtfManuellKompletteringBffController]
       operationId: getKomplettering
-      summary: Hämta de uppgifter som redan är registrerade på yrkandet
+      summary: Hämta de uppgifter som redan är registrerade på yrkandet. Publicerar ett informationsaccess-event — returnerar 500 om publicering misslyckas (RTFKB-FR-05.5).
       parameters:
         - $ref: "#/components/parameters/HandlaggningId"
       responses:
