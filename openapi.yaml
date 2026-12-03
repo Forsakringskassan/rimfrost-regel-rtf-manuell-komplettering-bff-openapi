@@ -1,0 +1,195 @@
+openapi: 3.1.0
+info:
+  title: RTF Manuell komplettering BFF API
+  version: 1.0.0
+  description: RTF Manuell komplettering BFF — API mellan rimfrost-regel-rtf-manuell-komplettering-fe och rimfrost-regel-rtf-manuell-komplettering-bff
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/{handlaggningId}/komplettering:
+    get:
+      tags: [RtfManuellKompletteringBffController]
+      operationId: getKomplettering
+      summary: Hämta de uppgifter som redan är registrerade på yrkandet
+      parameters:
+        - $ref: "#/components/parameters/HandlaggningId"
+      responses:
+        "200":
+          description: Kompletteringsdata hämtad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetKompletteringResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+    patch:
+      tags: [RtfManuellKompletteringBffController]
+      operationId: patchKomplettering
+      summary: Registrera kompletterande uppgifter
+      parameters:
+        - $ref: "#/components/parameters/HandlaggningId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatchKompletteringRequest"
+      responses:
+        "204":
+          description: Komplettering registrerad OK
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /api/{handlaggningId}/komplettering/done:
+    post:
+      tags: [RtfManuellKompletteringBffController]
+      operationId: kompletteringDone
+      summary: Slutför kompletteringen och avsluta uppgiften
+      parameters:
+        - $ref: "#/components/parameters/HandlaggningId"
+      responses:
+        "204":
+          description: Kompletteringen är slutförd
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          description: Korrelationstillståndet är redan borttaget efter timeout
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Yrkandet är fortfarande ofullständigt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /api/uppgiftsbeskrivning/{uppgiftstyp}:
+    get:
+      tags: [RtfManuellKompletteringBffController]
+      operationId: getUppgiftsbeskrivning
+      summary: Hämta utökad beskrivning av uppgiften
+      parameters:
+        - name: uppgiftstyp
+          in: path
+          required: true
+          description: Uppgiftstyp. Ignoreras idag eftersom regeltjänsten har en enda beskrivning.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Beskrivning hämtad OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetUppgiftsbeskrivningResponse"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+        "502":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token från portalen, skickas vidare som Authorization-header
+
+  parameters:
+    HandlaggningId:
+      name: handlaggningId
+      in: path
+      required: true
+      description: ID för handläggningsärendet
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    Error:
+      description: Fel från BFF:en eller från regeltjänsten bakom den
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    GetKompletteringResponse:
+      type: object
+      description: Ett eller båda fälten saknas när uppgiften öppnas, det är därför kompletteringen behövs.
+      properties:
+        personnummer:
+          type: [string, "null"]
+        avsikt:
+          type: [string, "null"]
+
+    PatchKompletteringRequest:
+      type: object
+      description: Båda fälten skickas alltid. En tom sträng räknas som saknad av regeltjänsten.
+      properties:
+        personnummer:
+          type: string
+        avsikt:
+          type: string
+      required:
+        - personnummer
+        - avsikt
+
+    GetUppgiftsbeskrivningResponse:
+      type: object
+      properties:
+        beskrivning:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
