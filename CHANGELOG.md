@@ -1,3 +1,9 @@
+## 0.2.0 (2026-12-15)
+
+### Features
+
+-  lägg npm-paketet på GitHub Releasen efter Java-delen så att FE:n kan bero på en färdig artefakt (FKPOC-1583) ([7d7a3](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-bff-openapi/commit/7d7a3a15879872d) julolsso)  
+
 # rimfrost-regel-rtf-manuell-komplettering-bff-openapi changelog
 
 Changelog of rimfrost-regel-rtf-manuell-komplettering-bff-openapi.
