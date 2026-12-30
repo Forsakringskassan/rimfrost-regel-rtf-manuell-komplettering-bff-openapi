@@ -1,3 +1,16 @@
+## 0.2.1 (2026-12-30)
+
+### Bug Fixes
+
+-  **deps**  update jackson monorepo (#4) ([a3b38](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-bff-openapi/commit/a3b38591e135a05) renovate[bot])  
+-  generera npm-paketets TypeScript-klient med Gradle i stället för FK:s äldre generator (FKPOC-1583) ([c74c7](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-bff-openapi/commit/c74c7abd421a6d6) julolsso)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([bb00e](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-komplettering-bff-openapi/commit/bb00e648e1accdb) renovate[bot])  
+### Other changes
+
+
 ## 0.2.0 (2026-12-15)
 
 ### Features
